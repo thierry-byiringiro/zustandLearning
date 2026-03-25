@@ -7,11 +7,8 @@ function Post() {
   const navigate = useNavigate();
   const { getPost, posts } = usePostStore();
 
-  const currentPost = useMemo(() => {
-    const postId = Number(id);
-    if (!postId || Number.isNaN(postId)) return null;
-    return getPost(postId);
-  }, [getPost, id]);
+  const currentPost =  getPost(Number(id));
+
 
   if (!posts || posts.length === 0) {
     return (
